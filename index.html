@@ -90,13 +90,13 @@
             box-shadow: 6px 6px 0px rgba(93, 83, 94, 0.32), inset 0 0 0 2px #F4F9FD;
         }
 
-        #layer-foreground section:not(#games-section) .y2k-window {
+        #layer-foreground .y2k-window {
             --rx: 0deg;
             --ry: 0deg;
         }
 
-        @media (hover: hover) and (pointer: fine) {
-            #layer-foreground section:not(#games-section) .y2k-window {
+        @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+            #layer-foreground .y2k-window {
                 transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
                 transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
             }
@@ -2803,10 +2803,11 @@
         }
 
         function initTiltCards() {
-            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+            if (window.innerWidth <= 768 ||
+                !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
                 window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            document.querySelectorAll('#layer-foreground section:not(#games-section) .y2k-window').forEach((card) => {
+            document.querySelectorAll('#layer-foreground .y2k-window').forEach((card) => {
                 card.addEventListener('mousemove', (event) => {
                     const rect = card.getBoundingClientRect();
                     const px = (event.clientX - rect.left) / rect.width - 0.5;
