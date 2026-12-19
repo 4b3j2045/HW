@@ -946,7 +946,7 @@
     <header class="fixed top-2.5 left-3 right-3 z-50 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
         <!-- 左上視窗標題：HxW_1996 -->
         <div id="brand-title" class="pointer-events-auto flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#5D535E] rounded-full px-3.5 py-1.5 shadow-[3px_3px_0px_rgba(93,83,94,0.28)]">
-            <img class="user-art-pumpkin w-5 h-5 object-contain flex-shrink-0" alt="" aria-hidden="true">
+            <img class="user-art-pumpkin w-6 h-6 object-contain flex-shrink-0" alt="" aria-hidden="true">
             <span class="font-pixel text-sm sm:text-base font-black tracking-wide text-[#3E363F]">HxW_1996</span>
             <span class="hidden md:inline-block text-[11px] font-bold bg-[#FADCE6] border border-[#5D535E] rounded-full px-2 py-0.5 text-[#3E363F]">호우 豪雨</span>
         </div>
@@ -1191,7 +1191,7 @@
                     <div class="p-4 bg-[#FFFDFB]">
                         <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="blue-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
                             <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#E66C92] z-10">VOBO</span>
-                            <img id="profile-woozi-sprite" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
+                            <img id="profile-woozi-sprite" class="w-[120px] h-[120px] object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
                         </div>
 
                         <div class="space-y-1.5 text-xs">
@@ -1771,6 +1771,8 @@
             document.querySelectorAll('.user-art-fly-pig').forEach(el => el.src = flyPig);
             document.querySelectorAll('.user-art-pumpkin').forEach(el => el.src = pumpkin);
             document.querySelectorAll('.user-art-pet-open').forEach(el => el.src = petOpen);
+            document.querySelectorAll('.user-art-hoshi-open').forEach(el => el.src = hoshiOpen);
+            document.querySelectorAll('.user-art-woozi-open').forEach(el => el.src = wooziOpen);
 
             updateCharacterSprites(false);
 
