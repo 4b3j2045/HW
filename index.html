@@ -102,6 +102,13 @@
             }
         }
 
+        @media (max-width: 768px) and (hover: none) and (pointer: coarse) {
+            #layer-foreground .profile-tilt-card {
+                transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+                transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             #layer-foreground section:not(#games-section) .y2k-window {
                 transform: none;
@@ -1179,7 +1186,7 @@
             <section class="absolute top-0 left-[1290px] w-[1490px] h-full flex items-center pt-12 pb-24 px-6 gap-6">
                 
                 <!-- 卡片 1：權順榮 (HOSHI) 介紹卡 (整合使用者親繪 HOSHI 插畫) -->
-                <div class="y2k-window w-[285px] bg-white flex-shrink-0">
+                <div class="y2k-window profile-tilt-card w-[285px] bg-white flex-shrink-0">
                     <div class="y2k-titlebar">
                         <div class="flex items-center gap-1.5">
                             <span class="text-xs">🐯</span>
@@ -1218,7 +1225,7 @@
                 </div>
 
                 <!-- 卡片 2：李知勳 (WOOZI) 介紹卡 (整合使用者親繪 WOOZI 插畫) -->
-                <div class="y2k-window w-[285px] bg-white flex-shrink-0">
+                <div class="y2k-window profile-tilt-card w-[285px] bg-white flex-shrink-0">
                     <div class="y2k-titlebar pink-bar">
                         <div class="flex items-center gap-1.5">
                             <span class="text-xs">🍚</span>
@@ -2803,22 +2810,52 @@
         }
 
         function initTiltCards() {
-            if (window.innerWidth <= 768 ||
-                !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            document.querySelectorAll('#layer-foreground .y2k-window').forEach((card) => {
-                card.addEventListener('mousemove', (event) => {
-                    const rect = card.getBoundingClientRect();
-                    const px = (event.clientX - rect.left) / rect.width - 0.5;
-                    const py = (event.clientY - rect.top) / rect.height - 0.5;
-                    card.style.setProperty('--ry', `${px * 14}deg`);
-                    card.style.setProperty('--rx', `${-py * 14}deg`);
+            const updateTilt = (card, clientX, clientY, maxAngle) => {
+                const rect = card.getBoundingClientRect();
+                const px = (clientX - rect.left) / rect.width - 0.5;
+                const py = (clientY - rect.top) / rect.height - 0.5;
+                card.style.setProperty('--ry', `${px * maxAngle}deg`);
+                card.style.setProperty('--rx', `${-py * maxAngle}deg`);
+            };
+            const resetTilt = (card) => {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            };
+
+            if (window.innerWidth > 768 &&
+                window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.querySelectorAll('#layer-foreground .y2k-window').forEach((card) => {
+                    card.addEventListener('mousemove', (event) => {
+                        updateTilt(card, event.clientX, event.clientY, 14);
+                    });
+                    card.addEventListener('mouseleave', () => resetTilt(card));
                 });
-                card.addEventListener('mouseleave', () => {
-                    card.style.setProperty('--rx', '0deg');
-                    card.style.setProperty('--ry', '0deg');
+                return;
+            }
+
+            if (!window.matchMedia('(max-width: 768px) and (hover: none) and (pointer: coarse)').matches) return;
+
+            document.querySelectorAll('#layer-foreground .profile-tilt-card').forEach((card) => {
+                let activePointerId = null;
+                card.addEventListener('pointerdown', (event) => {
+                    if (event.pointerType !== 'touch') return;
+                    activePointerId = event.pointerId;
+                    updateTilt(card, event.clientX, event.clientY, 8);
                 });
+                card.addEventListener('pointermove', (event) => {
+                    if (event.pointerId === activePointerId) {
+                        updateTilt(card, event.clientX, event.clientY, 8);
+                    }
+                });
+                const finishTouch = (event) => {
+                    if (event.pointerId !== activePointerId) return;
+                    activePointerId = null;
+                    resetTilt(card);
+                };
+                card.addEventListener('pointerup', finishTouch);
+                card.addEventListener('pointercancel', finishTouch);
             });
         }
 
