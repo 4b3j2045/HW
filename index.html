@@ -592,21 +592,28 @@
             appearance: none;
             width: 24px;
             height: 24px;
+            background-color: transparent !important;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 20.1 11l9.4 1.4-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6L12 11z' fill='%23FFE885' stroke='%235D535E' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-position: center;
             background-size: contain;
             background-repeat: no-repeat;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
             cursor: grab;
         }
 
         input[type="range"]#os-scroll-slider::-moz-range-thumb {
             width: 24px;
             height: 24px;
+            background-color: transparent !important;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 20.1 11l9.4 1.4-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6L12 11z' fill='%23FFE885' stroke='%235D535E' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-position: center;
             background-size: contain;
             background-repeat: no-repeat;
-            border: 0;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
             cursor: grab;
         }
 
@@ -1145,7 +1152,7 @@
                     <div class="p-4 bg-[#FFFDFB]">
                         <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="pink-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
                             <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#FF8C42] z-10">10:10</span>
-                            <img class="user-art-hoshi-open w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="權順榮 HOSHI 插畫" />
+                            <img id="profile-hoshi-sprite" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="權順榮 HOSHI 插畫" />
                         </div>
 
                         <div class="space-y-1.5 text-xs">
@@ -1184,7 +1191,7 @@
                     <div class="p-4 bg-[#FFFDFB]">
                         <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="blue-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
                             <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#E66C92] z-10">VOBO</span>
-                            <img class="user-art-woozi-open w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
+                            <img id="profile-woozi-sprite" class="w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
                         </div>
 
                         <div class="space-y-1.5 text-xs">
@@ -1763,8 +1770,6 @@
             document.querySelectorAll('.user-art-salute-duo').forEach(el => el.src = saluteDuo);
             document.querySelectorAll('.user-art-fly-pig').forEach(el => el.src = flyPig);
             document.querySelectorAll('.user-art-pumpkin').forEach(el => el.src = pumpkin);
-            document.querySelectorAll('.user-art-hoshi-open').forEach(el => el.src = hoshiOpen);
-            document.querySelectorAll('.user-art-woozi-open').forEach(el => el.src = wooziOpen);
             document.querySelectorAll('.user-art-pet-open').forEach(el => el.src = petOpen);
 
             updateCharacterSprites(false);
@@ -1785,9 +1790,17 @@
             isBlinkingFrame = blink;
             updatePlayerSprites(blink);
             const tamagotchiImg = document.getElementById('tamagotchi-sprite');
+            const hoshiProfileImg = document.getElementById('profile-hoshi-sprite');
+            const wooziProfileImg = document.getElementById('profile-woozi-sprite');
 
             if (tamagotchiImg && PROCESSED_ART.petOpen) {
                 tamagotchiImg.src = blink ? PROCESSED_ART.petBlink : PROCESSED_ART.petOpen;
+            }
+            if (hoshiProfileImg && PROCESSED_ART.wooziOpen) {
+                hoshiProfileImg.src = blink ? PROCESSED_ART.wooziBlink : PROCESSED_ART.wooziOpen;
+            }
+            if (wooziProfileImg && PROCESSED_ART.hoshiOpen) {
+                wooziProfileImg.src = blink ? PROCESSED_ART.hoshiBlink : PROCESSED_ART.hoshiOpen;
             }
         }
 
