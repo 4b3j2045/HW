@@ -536,6 +536,9 @@
 
         .floating-sticker {
             position: fixed;
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
             pointer-events: none;
             z-index: 999;
             animation: stickerPopUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -850,6 +853,21 @@
                 width: auto;
             }
 
+            #start-menu-popup button {
+                display: flex;
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            footer #os-scroll-container {
+                height: auto;
+                padding: 0;
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+
             #games-section {
                 left: 4320px;
                 width: 100vw;
@@ -921,7 +939,7 @@
     <header class="fixed top-2.5 left-3 right-3 z-50 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
         <!-- 左上視窗標題：HxW_1996 -->
         <div id="brand-title" class="pointer-events-auto flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#5D535E] rounded-full px-3.5 py-1.5 shadow-[3px_3px_0px_rgba(93,83,94,0.28)]">
-            <span class="text-base">🐯🍚</span>
+            <img class="user-art-pumpkin w-5 h-5 object-contain flex-shrink-0" alt="" aria-hidden="true">
             <span class="font-pixel text-sm sm:text-base font-black tracking-wide text-[#3E363F]">HxW_1996</span>
             <span class="hidden md:inline-block text-[11px] font-bold bg-[#FADCE6] border border-[#5D535E] rounded-full px-2 py-0.5 text-[#3E363F]">호우 豪雨</span>
         </div>
@@ -1125,7 +1143,7 @@
                     </div>
 
                     <div class="p-4 bg-[#FFFDFB]">
-                        <div onclick="spawnSticker(event.clientX, event.clientY - 20, '🐯')" class="pink-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
+                        <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="pink-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
                             <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#FF8C42] z-10">10:10</span>
                             <img class="user-art-hoshi-open w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="權順榮 HOSHI 插畫" />
                         </div>
@@ -1164,7 +1182,7 @@
                     </div>
 
                     <div class="p-4 bg-[#FFFDFB]">
-                        <div onclick="spawnSticker(event.clientX, event.clientY - 20, '🍚')" class="blue-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
+                        <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="blue-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
                             <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#E66C92] z-10">VOBO</span>
                             <img class="user-art-woozi-open w-32 h-32 object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
                         </div>
@@ -1513,7 +1531,7 @@
     <div id="player-stage" class="facing-right">
         <!-- Q 版 權順榮 (HOSHI) — PLAYER1_PNG (瞇眼) & PLAYER2_PNG (睜眼) -->
         <div onclick="speakCharacterLine('hoshi')" class="chibi-clickable" title="點我聽權順榮說話！">
-            <div id="bubble-hoshi" class="speech-bubble hidden">호랑해～🐯</div>
+            <div id="bubble-hoshi" class="speech-bubble hidden">호랑해～</div>
             <div class="chibi-flip">
                 <div class="chibi-body-anim w-[112px] h-[112px] flex items-end justify-center">
                     <img id="sprite-hoshi" class="w-full h-full object-contain drop-shadow-[2px_3px_0px_rgba(93,83,94,0.22)]" alt="Q版權順榮 HOSHI" />
@@ -1523,7 +1541,7 @@
 
         <!-- Q 版 李知勳 (WOOZI) — PIG1_PNG (瞇眼) & PIG2_PNG (睜眼) -->
         <div onclick="speakCharacterLine('woozi')" class="chibi-clickable -ml-4" title="點我聽李知勳說話！">
-            <div id="bubble-woozi" class="speech-bubble hidden">우아해 🍚</div>
+            <div id="bubble-woozi" class="speech-bubble hidden">우아해</div>
             <div class="chibi-flip">
                 <div class="chibi-body-anim w-[106px] h-[106px] flex items-end justify-center">
                     <img id="sprite-woozi" class="w-full h-full object-contain drop-shadow-[2px_3px_0px_rgba(93,83,94,0.22)]" alt="Q版李知勳 WOOZI" />
@@ -1565,7 +1583,7 @@
         </div>
 
         <!-- 中間：復古網址列進度條 -->
-        <div class="flex-1 max-w-xl h-[32px] bg-[#FFFDF9] border-2 border-[#5D535E] rounded-lg px-2.5 flex items-center gap-2 shadow-inner">
+        <div id="os-scroll-container" class="flex-1 max-w-xl h-[32px] bg-[#FFFDF9] border-2 border-[#5D535E] rounded-lg px-2.5 flex items-center gap-2 shadow-inner">
             <span class="hidden md:inline font-pixel text-[11px] text-[#5D535E] whitespace-nowrap">http://www.hxw1996.carat/</span>
             <input type="range" id="os-scroll-slider" min="0" max="4850" value="0" step="1">
             <span id="distance-label" class="font-pixel text-xs font-bold text-[#3E363F] w-10 text-right">0%</span>
@@ -1574,7 +1592,7 @@
         <!-- 右側：系統狀態與時間 -->
         <div class="hidden sm:flex items-center gap-2 bg-[#E4F2FC] border-2 border-[#5D535E] rounded-lg px-2.5 h-[32px] font-pixel text-xs font-bold text-[#3E363F]">
             <span class="text-[#E66C92]">@HxW_1996</span>
-            <span>🐯🍚</span>
+            <img class="user-art-pumpkin w-5 h-5 object-contain flex-shrink-0" alt="" aria-hidden="true">
             <span id="system-clock" aria-label="現在時間">--:--</span>
         </div>
     </footer>
@@ -1606,6 +1624,7 @@
         };
 
         const PROCESSED_ART = {};
+        let userArtworksReady = Promise.resolve();
 
         /**
          * 從圖片四周邊緣執行洪水填充 (Flood Fill)，精準移除外部純黑底或純白底，
@@ -1831,8 +1850,7 @@
             box.textContent = desktopIconDetails[key];
             box.style.backgroundColor = '#FFF9D6';
             setTimeout(() => { box.style.backgroundColor = '#FFFDF4'; }, 400);
-            const icons = { pc: '🖥️', line96: '📁', beamzip: '📦', horanghae: '🐯', wooahae: '🍚' };
-            spawnSticker(x, y - 15, icons[key]);
+            spawnSticker(x, y - 15);
         }
 
         function openDesktopIconToast(key, event) {
@@ -1938,9 +1956,7 @@
             charm.classList.remove('swinging');
             void charm.offsetWidth;
             charm.classList.add('swinging');
-            spawnSticker(event.clientX, event.clientY - 15, '✨');
-            spawnSticker(event.clientX + 20, event.clientY - 25, '🐯');
-            spawnSticker(event.clientX - 20, event.clientY - 25, '🍚');
+            spawnSticker(event.clientX, event.clientY - 15);
         }
 
         // 3. 96Line 聊天室快捷發送鈕
@@ -1951,8 +1967,7 @@
                 replyName: '🐯 權順榮 (HOSHI)',
                 replyColor: '#FF8C42',
                 replyBg: '#FFF2E6',
-                replyText: '哇啊~ 호랑해~🐯🧡',
-                sticker: '🐯'
+                replyText: '哇啊~ 호랑해~🐯🧡'
             },
             wooahae: {
                 caratName: '💎 CARAT',
@@ -1960,13 +1975,11 @@
                 replyName: '🍚 李知勳 (WOOZI)',
                 replyColor: '#E66C92',
                 replyBg: '#FCEBF1',
-                replyText: '謝謝你們喜歡《BEAM》，記得按時吃飯喔！ 우아해 🍚✨',
-                sticker: '🍚'
+                replyText: '謝謝你們喜歡《BEAM》，記得按時吃飯喔！ 우아해 🍚✨'
             },
             salute: {
                 caratName: '💎 CARAT',
-                caratText: '🫡 충성',
-                sticker: '🫡'
+                caratText: '🫡 충성'
             }
         };
 
@@ -1985,7 +1998,7 @@
             `;
             log.appendChild(userMsg);
             log.scrollTop = log.scrollHeight;
-            spawnSticker(window.innerWidth * 0.45, window.innerHeight * 0.45, data.sticker);
+            spawnSticker(window.innerWidth * 0.45, window.innerHeight * 0.45);
             if (!data.replyText) return;
 
             setTimeout(() => {
@@ -2286,7 +2299,7 @@
             petAffection = Math.min(100, petAffection + 12);
             updatePetCare();
             showPetReaction('蹭蹭你的手～💖');
-            spawnSticker(window.innerWidth * 0.52, window.innerHeight * 0.55, '💖');
+            spawnSticker(window.innerWidth * 0.52, window.innerHeight * 0.55);
         }
 
         function cleanPetPoop() {
@@ -2396,33 +2409,21 @@
             cell.innerHTML = adjBombs > 0
                 ? `<span class="text-xs font-black text-[#5B8DB8]">${adjBombs}</span>`
                 : '💎';
-            spawnSticker(event.clientX, event.clientY - 12, '💎');
+            spawnSticker(event.clientX, event.clientY - 12);
 
             if (revealedCount >= 21) {
                 mineGameOver = true;
                 status.textContent = '🎉 太厲害了！成功找出所有鑽石！호랑해＆우아해 💎✨';
                 status.style.backgroundColor = '#DFF5E3';
-                launchCelebrationStickers();
             } else {
                 status.textContent = '安全過關！繼續尋找鑽石 💎';
             }
         }
 
-        function launchCelebrationStickers() {
-            const icons = ['💎', '🐯', '🍚', '✨', '♥'];
-            for (let i = 0; i < 20; i++) {
-                setTimeout(() => {
-                    const rx = Math.random() * (window.innerWidth - 60) + 30;
-                    const ry = window.innerHeight * (0.4 + Math.random() * 0.4);
-                    spawnSticker(rx, ry, icons[i % icons.length]);
-                }, i * 65);
-            }
-        }
-
         // 7. 角色點擊台詞泡泡 + 點擊微笑瞇眼切換
         const characterLines = {
-            hoshi: ['호랑해～🐯', '我是老虎！', '今天也要加油！'],
-            woozi: ['우아해 🍚', '《BEAM》好聽嗎？', '辛苦了～']
+            hoshi: ['호랑해～', '我是老虎！', '今天也要加油！'],
+            woozi: ['우아해', '《BEAM》好聽嗎？', '辛苦了～']
         };
         let charLineIndex = { hoshi: 0, woozi: 0 };
         let bubbleTimers = { hoshi: null, woozi: null };
@@ -2444,6 +2445,10 @@
                     }
                 }, 600);
             }
+            if (spriteEl) {
+                const spriteRect = spriteEl.getBoundingClientRect();
+                spawnSticker(spriteRect.left + spriteRect.width / 2, spriteRect.top - 12);
+            }
 
             bubble.classList.remove('hidden', 'show');
             void bubble.offsetWidth;
@@ -2456,14 +2461,32 @@
         }
 
         // 8. 通用貼紙粒子特效
-        function spawnSticker(x, y, emoji) {
-            const el = document.createElement('div');
-            el.className = 'floating-sticker text-2xl';
-            el.textContent = emoji;
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 1300);
+        function spawnSticker(x, y) {
+            const stickerArtKeys = [
+                'starBlue', 'starPink', 'saluteDuo', 'flyPig',
+                'pumpkin', 'petOpen', 'wooziOpen', 'hoshiOpen'
+            ];
+
+            userArtworksReady.then(() => {
+                const availableArt = stickerArtKeys
+                    .map((key) => PROCESSED_ART[key])
+                    .filter((src) => typeof src === 'string' && src.length > 0);
+
+                if (availableArt.length === 0) {
+                    console.error('No processed PNG artwork is available for the sticker effect.');
+                    return;
+                }
+
+                const el = document.createElement('img');
+                el.className = 'floating-sticker';
+                el.src = availableArt[Math.floor(Math.random() * availableArt.length)];
+                el.alt = '';
+                el.setAttribute('aria-hidden', 'true');
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1300);
+            });
         }
 
         function initPumpkinCursor() {
@@ -2540,6 +2563,9 @@
         playerStage.style.left = `${playerStageX}px`;
 
         let isDraggingCharacter = false;
+        let pendingCharacterPointerId = null;
+        let characterDragStartX = 0;
+        let characterDragStartY = 0;
         let characterDragOffset = 0;
 
         function syncCharacterCamera() {
@@ -2552,13 +2578,22 @@
 
         playerStage.addEventListener('pointerdown', (e) => {
             if (raceActive) return;
-            isDraggingCharacter = true;
+            pendingCharacterPointerId = e.pointerId;
+            characterDragStartX = e.clientX;
+            characterDragStartY = e.clientY;
             characterDragOffset = e.clientX - playerStageX;
-            playerStage.setPointerCapture(e.pointerId);
         });
 
         window.addEventListener('pointermove', (e) => {
-            if (!isDraggingCharacter) return;
+            if (pendingCharacterPointerId !== e.pointerId) return;
+            if (!isDraggingCharacter) {
+                const deltaX = e.clientX - characterDragStartX;
+                const deltaY = e.clientY - characterDragStartY;
+                if (Math.hypot(deltaX, deltaY) < 8) return;
+                isDraggingCharacter = true;
+                playerStage.setPointerCapture(e.pointerId);
+            }
+
             const stageWidth = playerStage.getBoundingClientRect().width;
             const maxStageX = Math.max(8, window.innerWidth - stageWidth - 8);
             playerStageX = Math.max(8, Math.min(maxStageX, e.clientX - characterDragOffset));
@@ -2573,11 +2608,17 @@
             }
         });
 
-        window.addEventListener('pointerup', () => {
-            if (!isDraggingCharacter) return;
-            isDraggingCharacter = false;
-            playerStage.classList.remove('is-walking');
-        });
+        const finishCharacterPointer = (e) => {
+            if (pendingCharacterPointerId !== e.pointerId) return;
+            if (isDraggingCharacter) {
+                isDraggingCharacter = false;
+                playerStage.classList.remove('is-walking');
+            }
+            pendingCharacterPointerId = null;
+        };
+
+        window.addEventListener('pointerup', finishCharacterPointer);
+        window.addEventListener('pointercancel', finishCharacterPointer);
 
         ['mousedown', 'touchstart'].forEach(evt => {
             btnLeft.addEventListener(evt, (e) => { e.preventDefault(); keysPressed.left = true; });
@@ -2706,7 +2747,8 @@
             };
             updateClock();
             window.setInterval(updateClock, 1000);
-            initAllUserArtworks().then(initPumpkinCursor);
+            userArtworksReady = initAllUserArtworks();
+            userArtworksReady.then(initPumpkinCursor);
             initMinesweeper();
             startPetCare();
             mainLoop();
