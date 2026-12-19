@@ -650,28 +650,66 @@
         }
 
         @media (max-width: 480px) {
+            :root {
+                --mobile-top-frame-width: calc((100vw - 32px) / 2);
+                --mobile-top-frame-height: 56px;
+            }
+
+            #top-navigation,
+            #brand-title,
+            #race-controls {
+                border-width: 1px;
+                box-shadow: 2px 2px 0 rgba(93, 83, 94, 0.2);
+            }
+
             #top-navigation {
-                top: 54px;
+                top: -10px;
                 width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 4px;
+                height: 60px;
+                display: flex;
+                gap: 0;
                 padding: 6px;
-                overflow: visible;
+                overflow-x: auto;
+                overflow-y: hidden;
+                overscroll-behavior-x: contain;
             }
 
             #top-navigation .nav-pill {
                 display: flex;
+                flex: 0 0 auto;
                 align-items: center;
                 justify-content: center;
                 min-height: 44px;
-                padding-inline: 4px;
-                white-space: normal;
+                padding-inline: 8px;
+                white-space: nowrap;
                 text-align: center;
             }
 
             #top-navigation > span {
-                display: none;
+                flex: 0 0 auto;
+            }
+
+            #brand-title {
+                width: var(--mobile-top-frame-width);
+                height: var(--mobile-top-frame-height);
+                margin-top: 60px;
+                justify-content: center;
+            }
+
+            #race-controls {
+                top: 70px;
+                right: 12px;
+                width: var(--mobile-top-frame-width);
+                height: var(--mobile-top-frame-height);
+                gap: 4px;
+                padding: 4px;
+            }
+
+            #race-status {
+                flex: 1;
+                min-width: 0;
+                font-size: 11px;
+                line-height: 1.15;
             }
 
             button,
@@ -689,9 +727,24 @@
                 height: 56px;
             }
 
+            #race-track {
+                bottom: 56px;
+                pointer-events: auto;
+                touch-action: none;
+            }
+
+            #player-stage {
+                bottom: 64px;
+            }
+
             #btn-move-left,
             #btn-move-right {
                 width: 44px;
+            }
+
+            #btn-jump {
+                width: 44px;
+                touch-action: none;
             }
 
             .mine-cell {
@@ -708,7 +761,7 @@
     ========================================================== -->
     <header class="fixed top-2.5 left-3 right-3 z-50 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
         <!-- 左上視窗標題：HxW_1996 -->
-        <div class="pointer-events-auto flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#5D535E] rounded-full px-3.5 py-1.5 shadow-[3px_3px_0px_rgba(93,83,94,0.28)]">
+        <div id="brand-title" class="pointer-events-auto flex items-center gap-2 bg-[#FFFDF9]/95 border-2 border-[#5D535E] rounded-full px-3.5 py-1.5 shadow-[3px_3px_0px_rgba(93,83,94,0.28)]">
             <span class="text-base">🐯🍚</span>
             <span class="font-pixel text-sm sm:text-base font-black tracking-wide text-[#3E363F]">HxW_1996</span>
             <span class="hidden md:inline-block text-[11px] font-bold bg-[#FADCE6] border border-[#5D535E] rounded-full px-2 py-0.5 text-[#3E363F]">호우 豪雨</span>
@@ -1340,6 +1393,7 @@
 
             <button id="btn-move-left" class="w-8 h-8 bg-white border-2 border-[#5D535E] rounded-lg font-black text-xs flex items-center justify-center shadow-[1.5px_1.5px_0px_#5D535E] active:translate-y-0.5" aria-label="向左走">←</button>
             <button id="btn-move-right" class="w-8 h-8 bg-[#FFE885] border-2 border-[#5D535E] rounded-lg font-black text-xs flex items-center justify-center shadow-[1.5px_1.5px_0px_#5D535E] active:translate-y-0.5" aria-label="向右走">→</button>
+            <button id="btn-jump" class="w-8 h-8 bg-[#FADCE6] border-2 border-[#5D535E] rounded-lg font-black text-xs flex sm:hidden items-center justify-center shadow-[1.5px_1.5px_0px_#5D535E] active:translate-y-0.5" aria-label="跳躍">跳</button>
 
             <!-- 「開始」彈出選單 -->
             <div id="start-menu-popup" class="hidden absolute bottom-11 left-0 w-52 y2k-window bg-white p-2 space-y-1 text-xs font-bold">
@@ -1624,6 +1678,11 @@
 
         function openDesktopIconToast(key, event) {
             showDesktopIconDetail(key, event.clientX, event.clientY);
+        }
+
+        function handleJumpInput(event) {
+            event.preventDefault();
+            startPlayerJump();
         }
 
         function startPlayerJump() {
@@ -2308,6 +2367,13 @@
 
         const btnLeft = document.getElementById('btn-move-left');
         const btnRight = document.getElementById('btn-move-right');
+        const jumpButton = document.getElementById('btn-jump');
+        const raceTrack = document.getElementById('race-track');
+        [jumpButton, raceTrack].forEach((element) => {
+            element.addEventListener('pointerdown', handleJumpInput);
+            element.addEventListener('touchstart', handleJumpInput, { passive: false });
+        });
+
         let playerStageX = window.innerWidth <= 768
             ? window.innerWidth * 0.03
             : window.innerWidth * 0.08;
