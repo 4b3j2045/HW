@@ -90,6 +90,25 @@
             box-shadow: 6px 6px 0px rgba(93, 83, 94, 0.32), inset 0 0 0 2px #F4F9FD;
         }
 
+        #layer-foreground section:not(#games-section) .y2k-window {
+            --rx: 0deg;
+            --ry: 0deg;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #layer-foreground section:not(#games-section) .y2k-window {
+                transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+                transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #layer-foreground section:not(#games-section) .y2k-window {
+                transform: none;
+                transition: none;
+            }
+        }
+
         .y2k-titlebar {
             background: linear-gradient(180deg, #CFE7FA 0%, #A9D0F0 100%);
             border-bottom: 2px solid var(--os-line);
@@ -804,6 +823,14 @@
                 padding: 4px 10px;
                 overflow: hidden;
                 border-radius: 16px;
+                justify-content: flex-start;
+            }
+
+            #brand-title .user-art-pumpkin {
+                width: 28px;
+                height: 28px;
+                max-width: 100%;
+                max-height: 100%;
             }
 
             #brand-title > span:last-child {
@@ -839,6 +866,21 @@
                 align-items: center;
                 justify-content: center;
                 flex: 0 0 auto;
+            }
+
+            #race-track {
+                pointer-events: none;
+                touch-action: auto;
+            }
+
+            #race-track.is-racing {
+                pointer-events: auto;
+                touch-action: none;
+            }
+
+            #player-stage.is-game-scroll-mode,
+            #player-stage.is-game-scroll-mode .chibi-clickable {
+                pointer-events: none;
             }
 
             footer button[class],
@@ -1919,7 +1961,8 @@
             document.getElementById('race-obstacle').style.visibility = 'visible';
             document.getElementById('race-obstacle').style.height = '42px';
             document.getElementById('race-obstacle').style.left = `${raceObstacleX}px`;
-            document.getElementById('race-status').textContent = '障礙賽：0 分，按 ↑ / Space 跳躍';
+            document.getElementById('race-track').classList.add('is-racing');
+            document.getElementById('race-status').textContent = '← → SPACE';
             document.getElementById('race-start').textContent = '重新開始';
         }
 
@@ -1948,8 +1991,9 @@
                 } else if (!jumping || jumpElapsed >= 850) {
                     raceActive = false;
                     playerStage.classList.remove('is-racing');
+                    document.getElementById('race-track').classList.remove('is-racing');
                     obstacle.style.visibility = 'hidden';
-                    document.getElementById('race-status').textContent = `遊戲結束！得分 ${raceScore}`;
+                    document.getElementById('race-status').textContent = `得　　${raceScore}　　分`;
                     document.getElementById('race-start').textContent = '再玩一次';
                     return;
                 }
@@ -1961,7 +2005,7 @@
                 raceObstacleX = window.innerWidth + 360 + Math.random() * 360;
                 raceObstacleCleared = false;
                 obstacle.style.height = raceScore % 3 === 0 ? '30px' : '42px';
-                document.getElementById('race-status').textContent = `障礙賽：${raceScore} 分，按 ↑ / Space 跳躍`;
+                document.getElementById('race-status').textContent = '← → SPACE';
             }
         }
 
@@ -2693,6 +2737,10 @@
 
             const scrollDiff = targetScrollX - currentScrollX;
             currentScrollX += scrollDiff * 0.12;
+            playerStage.classList.toggle(
+                'is-game-scroll-mode',
+                window.innerWidth <= 768 && currentScrollX >= 3950
+            );
 
             if (keysPressed.right) {
                 playerStageX = Math.min(maxStageX, playerStageX + moveSpeed);
@@ -2754,6 +2802,25 @@
             requestAnimationFrame(mainLoop);
         }
 
+        function initTiltCards() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            document.querySelectorAll('#layer-foreground section:not(#games-section) .y2k-window').forEach((card) => {
+                card.addEventListener('mousemove', (event) => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (event.clientX - rect.left) / rect.width - 0.5;
+                    const py = (event.clientY - rect.top) / rect.height - 0.5;
+                    card.style.setProperty('--ry', `${px * 14}deg`);
+                    card.style.setProperty('--rx', `${-py * 14}deg`);
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.setProperty('--rx', '0deg');
+                    card.style.setProperty('--ry', '0deg');
+                });
+            });
+        }
+
         window.onload = function () {
             const clock = document.getElementById('system-clock');
             const updateClock = () => {
@@ -2762,6 +2829,7 @@
             };
             updateClock();
             window.setInterval(updateClock, 1000);
+            initTiltCards();
             userArtworksReady = initAllUserArtworks();
             userArtworksReady.then(initPumpkinCursor);
             initMinesweeper();
