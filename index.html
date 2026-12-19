@@ -827,17 +827,26 @@
                 height: var(--mobile-top-frame-height);
                 min-height: 0;
                 margin-top: 42px;
-                padding: 4px 10px;
+                padding: 3px 6px;
                 overflow: hidden;
                 border-radius: 16px;
-                justify-content: flex-start;
+                gap: 4px;
+                justify-content: space-between;
             }
 
             #brand-title .user-art-pumpkin {
-                width: 28px;
-                height: 28px;
+                width: 34px;
+                height: 34px;
                 max-width: 100%;
                 max-height: 100%;
+            }
+
+            #brand-title > span:first-of-type {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
+                font-size: clamp(12px, 4vw, 16px);
+                white-space: nowrap;
             }
 
             #brand-title > span:last-child {
@@ -1239,7 +1248,7 @@
 
                     <div class="p-4 bg-[#FFFDFB]">
                         <div onclick="spawnSticker(event.clientX, event.clientY - 20)" class="blue-checkerboard border-2 border-[#5D535E] rounded-xl h-[142px] flex items-center justify-center relative mb-3 cursor-pointer group overflow-hidden">
-                            <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#E66C92] z-10">VOBO</span>
+                            <span class="absolute top-2 left-2 bg-white border border-[#5D535E] rounded-full px-2 py-0.5 text-[10px] font-black text-[#E66C92] z-10">우아해</span>
                             <img id="profile-woozi-sprite" class="w-[120px] h-[120px] object-contain group-hover:scale-105 transition-transform" alt="李知勳 WOOZI 插畫" />
                         </div>
 
