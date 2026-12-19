@@ -752,6 +752,165 @@
                 height: 44px;
             }
         }
+
+        @media (max-width: 768px) {
+            :root {
+                --mobile-top-frame-width: min(190px, calc((100vw - 32px) / 2));
+                --mobile-top-frame-height: 44px;
+            }
+
+            #top-navigation,
+            #brand-title,
+            #race-controls {
+                border-width: 1px;
+                border-radius: 16px;
+                box-shadow: 2px 2px 0 rgba(93, 83, 94, 0.2);
+            }
+
+            #top-navigation {
+                top: -10px;
+                width: 100%;
+                height: 46px;
+                gap: 6px;
+                padding: 4px;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            #top-navigation .nav-pill {
+                min-height: 0;
+                height: 36px;
+                padding: 4px 8px;
+                border-radius: 16px;
+                font-size: 12px;
+                line-height: 1.15;
+            }
+
+            #brand-title {
+                width: var(--mobile-top-frame-width);
+                height: var(--mobile-top-frame-height);
+                min-height: 0;
+                margin-top: 42px;
+                padding: 4px 10px;
+                overflow: hidden;
+                border-radius: 16px;
+            }
+
+            #brand-title > span:last-child {
+                display: none;
+            }
+
+            #race-controls {
+                top: 52px;
+                right: 12px;
+                width: var(--mobile-top-frame-width);
+                height: var(--mobile-top-frame-height);
+                gap: 6px;
+                padding: 4px 6px;
+                overflow: hidden;
+                align-items: center;
+            }
+
+            #race-status {
+                min-width: 0;
+                font-size: 12px;
+                line-height: 1.15;
+            }
+
+            #race-start {
+                box-sizing: border-box;
+                height: auto;
+                min-height: 0;
+                max-width: 100%;
+                padding: 4px 10px;
+                font-size: 12px;
+                line-height: 1.2;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 auto;
+            }
+
+            footer button[class],
+            #now-playing-spotify-link,
+            .track-row a[class] {
+                min-height: 0;
+                height: auto;
+                padding: 5px 10px;
+                font-size: 12px;
+                line-height: 1.15;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            footer #btn-move-left,
+            footer #btn-move-right,
+            footer #btn-jump {
+                width: auto;
+            }
+
+            #games-section {
+                left: 4320px;
+                width: 100vw;
+                height: 100%;
+                min-height: 0;
+                max-height: none;
+                padding: 112px 12px 96px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+                gap: 12px;
+                overflow-x: hidden;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-y: contain;
+                touch-action: pan-y;
+            }
+
+            #games-section > .y2k-window {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                flex: 0 0 auto;
+                overflow: visible;
+            }
+
+            #minesweeper-window,
+            #minesweeper-content {
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                overflow: visible;
+            }
+
+            #minesweeper-content {
+                flex: 0 0 auto;
+            }
+
+            #minesweeper-grid {
+                width: min(100%, 320px);
+                max-width: 100%;
+                height: auto;
+                min-width: 0;
+                aspect-ratio: 1 / 1;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: 4px;
+                padding: 8px;
+                margin: 12px auto;
+            }
+
+            #minesweeper-grid .mine-cell {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 0;
+                aspect-ratio: 1 / 1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1224,7 +1383,7 @@
             <!-- =====================================================
                  【區塊 4】4. 互動小遊戲 (整合使用者 PNG 貼紙 & 5×5 踩地雷)
             ====================================================== -->
-            <section class="absolute top-0 left-[4290px] w-[1780px] h-full flex items-center pt-12 pb-24 px-6 gap-6">
+            <section id="games-section" class="absolute top-0 left-[4290px] w-[1780px] h-full flex items-center pt-12 pb-24 px-6 gap-6">
                 
                 <!-- 遊戲 A：電子雞 -->
                 <div class="y2k-window w-[420px] h-[460px] bg-white flex flex-col flex-shrink-0">
@@ -1313,7 +1472,7 @@
                 </div>
 
                 <!-- 遊戲 B：💣 5×5 踩地雷 -->
-                <div class="y2k-window w-[420px] h-[460px] bg-white flex flex-col flex-shrink-0">
+                <div id="minesweeper-window" class="y2k-window w-[420px] h-[460px] bg-white flex flex-col flex-shrink-0">
                     <div class="y2k-titlebar">
                         <div class="flex items-center gap-1.5">
                             <span class="font-pixel text-xs sm:text-sm font-bold text-[#3E363F]">💣 5×5 踩地雷</span>
@@ -1324,7 +1483,7 @@
                         </div>
                     </div>
 
-                    <div class="p-4 flex-1 bg-[#FFFDFB] flex flex-col items-center">
+                    <div id="minesweeper-content" class="p-4 flex-1 bg-[#FFFDFB] flex flex-col items-center">
                         <!-- 遊戲說明 + 重新開始按鈕 -->
                         <div class="w-full flex items-center justify-between gap-2 mb-2.5">
                             <span class="text-xs font-bold text-[#3E363F]">避開隱藏的 4 顆小炸彈，找出所有鑽石！</span>
@@ -2339,6 +2498,7 @@
 
         // 10. 輸入事件監聽
         window.addEventListener('wheel', (e) => {
+            if (window.matchMedia('(max-width: 768px)').matches && e.target.closest('#games-section')) return;
             const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
             targetScrollX = Math.max(0, Math.min(MAX_SCROLL, targetScrollX + delta * 1.15));
         }, { passive: true });
@@ -2452,12 +2612,14 @@
         let touchStartX = 0;
         let touchStartScroll = 0;
         viewport.addEventListener('touchstart', (e) => {
+            if (window.matchMedia('(max-width: 768px)').matches && e.target.closest('#games-section')) return;
             if (e.target.closest('button, input, a, iframe')) return;
             touchStartX = e.touches[0].clientX;
             touchStartScroll = targetScrollX;
         }, { passive: true });
 
         viewport.addEventListener('touchmove', (e) => {
+            if (window.matchMedia('(max-width: 768px)').matches && e.target.closest('#games-section')) return;
             const dx = touchStartX - e.touches[0].clientX;
             targetScrollX = Math.max(0, Math.min(MAX_SCROLL, touchStartScroll + dx * 1.3));
         }, { passive: true });
