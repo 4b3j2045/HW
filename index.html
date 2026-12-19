@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HxW_1996 — SEVENTEEN HOSHI × WOOZI 豪雨小分隊</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -647,6 +647,57 @@
         }
         .mine-cell.bomb-hit {
             background: #FFD6E0;
+        }
+
+        @media (max-width: 480px) {
+            #top-navigation {
+                top: 54px;
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 4px;
+                padding: 6px;
+                overflow: visible;
+            }
+
+            #top-navigation .nav-pill {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 44px;
+                padding-inline: 4px;
+                white-space: normal;
+                text-align: center;
+            }
+
+            #top-navigation > span {
+                display: none;
+            }
+
+            button,
+            a[href],
+            .track-row {
+                min-height: 44px;
+            }
+
+            html body [class~="text-[10px]"],
+            html body [class~="text-[11px]"] {
+                font-size: 12px;
+            }
+
+            footer.fixed {
+                height: 56px;
+            }
+
+            #btn-move-left,
+            #btn-move-right {
+                width: 44px;
+            }
+
+            .mine-cell {
+                width: 44px;
+                height: 44px;
+            }
         }
     </style>
 </head>
